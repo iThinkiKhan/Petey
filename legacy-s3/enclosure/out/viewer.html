@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Petey case viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e9e7e3; font: 13px system-ui, sans-serif; }
+  #hud { position: fixed; left: 10px; top: 8px; color: #333; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hud"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ?parts=board,carrier:#222:0,0,-20&view=iso&clip=x0
+const q = new URLSearchParams(location.search);
+const partSpec = (q.get('parts') || 'board,carrier').split(',');
+const view = q.get('view') || 'iso';
+const COLORS = { board: '#3b5f8a', carrier: '#1d1d1f', badge_shell: '#242426', badge_door: '#1a1a1c',
+                 badge_logo: '#f4f4f0', desk_stand: '#232325', speaker: '#8a6d3b', battery: '#9aa3ad' };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.localClippingEnabled = true;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#e9e7e3');
+const cam = new THREE.PerspectiveCamera(28, innerWidth / innerHeight, 1, 5000);
+cam.up.set(0, 0, 1);
+const controls = new OrbitControls(cam, renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x808080, 1.6));
+const d1 = new THREE.DirectionalLight(0xffffff, 1.8); d1.position.set(120, -160, 220); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0xffffff, 0.8); d2.position.set(-150, 120, -80); scene.add(d2);
+
+const planes = [];
+const clip = q.get('clip');   // e.g. x0 keeps x<0, y-25 keeps y<-25, z-5 ...
+if (clip) {
+  const ax = clip[0], v = parseFloat(clip.slice(1));
+  const n = { x: [-1, 0, 0], y: [0, -1, 0], z: [0, 0, -1] }[ax];
+  planes.push(new THREE.Plane(new THREE.Vector3(...n), v));
+}
+
+const loader = new GLTFLoader();
+const group = new THREE.Group(); scene.add(group);
+if (q.get('desk')) group.rotation.y = (90 - parseFloat(q.get('desk'))) * Math.PI / 180;
+if (q.get('pose') === 'badge') group.rotation.x = Math.PI / 2;
+let pending = partSpec.length;
+for (const spec of partSpec) {
+  const [name, color, off] = spec.split(':');
+  loader.load(name + '.glb', g => {
+    g.scene.traverse(o => {
+      if (o.isMesh) {
+        if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();   // meshes from STL
+        const c = color ? '#' + color : (COLORS[name] || '#777');
+        o.material = new THREE.MeshStandardMaterial({ color: c, roughness: name === 'board' ? 0.5 : 0.62,
+          metalness: 0.0, clippingPlanes: planes, clipShadows: true, side: THREE.DoubleSide,
+          transparent: q.get('ghost') === name, opacity: q.get('ghost') === name ? 0.35 : 1 });
+      }
+    });
+    // glTF is Y-up: build123d writes Z-up as a -90 X rotation; undo it
+    g.scene.rotation.x = Math.PI / 2;
+    const wrap = new THREE.Group(); wrap.add(g.scene); wrap.scale.setScalar(1000);  // glTF is metres
+    if (off) { const [x, y, z] = off.split('_').map(Number); wrap.position.set(x, y, z); }
+    group.add(wrap);
+    if (--pending === 0) frame();
+  }, undefined, e => { document.getElementById('hud').textContent = 'failed ' + name; });
+}
+
+function frame() {
+  const box = new THREE.Box3().setFromObject(group);
+  const c = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3()).length();
+  const dirs = {
+    iso: [1, -1.4, 1.1], front: [0, 0, 1], back: [0, 0, -1], 'iso-back': [-1.1, -1.3, -1.1],
+    top: [0, 1, 0.0001], bottom: [0, -1, 0.0001], right: [1, 0, 0.0001], left: [-1, 0, 0.0001],
+    'iso-top': [0.9, 1.4, 0.9], 'iso-bottom': [0.8, -1.5, -0.5], 'iso-right': [1.5, -0.5, 0.6],
+    'iso-left': [-1.5, -0.6, 0.5], desk: [1.6, -0.9, 0.7], 'desk-back': [-1.4, 1.0, 0.8], 'desk-side': [0.001, -1, 0.05],
+  };
+  const d = new THREE.Vector3(...(q.get('dir') ? q.get('dir').split(',').map(Number) : (dirs[view] || dirs.iso))).normalize();
+  const dist = size * (parseFloat(q.get('zoom')) || 1.25) / Math.tan(cam.fov * Math.PI / 360) / 2;
+  if (view === 'front' || view === 'back') cam.up.set(0, 1, 0);
+  cam.position.copy(c.clone().add(d.multiplyScalar(dist)));
+  controls.target.copy(c); controls.update();
+  document.getElementById('hud').textContent = partSpec.join(' + ') + '  [' + view + ']';
+  window.READY = true; window.dbg = { box, size };
+  // Screen position of a board-frame point (mm), for placing labels on screenshots
+  window.toScreen = (x, y, z) => {
+    const v = group.localToWorld(new THREE.Vector3(x, y, z)).project(cam);
+    return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)];
+  };
+}
+(function loop() { requestAnimationFrame(loop); renderer.render(scene, cam); })();
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+</script>
+</body>
+</html>

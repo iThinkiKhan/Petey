@@ -1,0 +1,22 @@
+[Unit]
+Description=Petey read-only HTTPS weather feed
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=true
+LoadCredential=token:/etc/petey-weather/token
+LoadCredential=server.crt:/etc/petey-weather/server.crt
+LoadCredential=server.key:/etc/petey-weather/server.key
+LoadCredential=radio-source:/etc/petey-weather/radio-source.json
+ExecStart=/usr/bin/python3 -B /opt/petey-weather/petey_weather.py --listen 192.168.1.110
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+.venv/
+.deps/
+.idf-tools/
+build*/
+/build.zig
+__pycache__/
+.zig-cache/
+managed_components/
+sdkconfig*
+!sdkconfig.defaults
+!sdkconfig.rev1.defaults
+*.log
+include/Secrets.h
+include/RingSecrets.h
+backend/ring/node_modules/
+evidence/*.ppm
+evidence/live-services/

@@ -1,0 +1,21 @@
+{
+  "experience-badge": "4f13791494088c5c382f32945a283cc9f34944e420e9b65758310003eee0ff23",
+  "experience-battery-low": "9b593081f31fbce44c0f2391906c08effc33281464510e1b0b07df99dd228bab",
+  "experience-homelab-warning": "4682e0f2722f7882775e09cc65217e25ec9d1919b5fca724c49dc40c21c24c08",
+  "experience-kid": "7d6fe4dbe86019565b75fe1659f439a6440c7c7bd1de2174e20b9fb9f89062b8",
+  "experience-lan-only": "88a8877036c2b8b564c54c900c8e9f4ae52b6c8d961779dd1e0e337c4127fbe4",
+  "experience-listening": "30d0e6f5f503e0523a8c410b4dd3be6979363c1ebf3aa632c41792ebc4370165",
+  "experience-local-success": "719744ac1d29eb32adeb1f3bbc43163708722c9530e8b030774eb18980acac2a",
+  "experience-long-response": "44600c55cfe266bd36205806c1d063d2af068c2ceb10de43e480ac305f05e9e7",
+  "experience-local-ai-failed": "4e2f8168bb703443b9b4afa5a63c7565634457273f4c9ccf4982465ebba10f4c",
+  "experience-local-ai-online": "317e4b0b70a2989c815c6f0d2980d6f7a7c6919bc1cad4c1bb691335282deba8",
+  "experience-local-ai-slow": "6c8c8112225aca31fae5cc86479b34ae14a726d34f7cd3d185ad4b7baf55c362",
+  "experience-notifications": "353ebad5e42153731cf5923d46aa01ab662a9c22778d03a318c1160407c942a0",
+  "experience-offline": "7d6fe4dbe86019565b75fe1659f439a6440c7c7bd1de2174e20b9fb9f89062b8",
+  "experience-private-suppressed": "4f13791494088c5c382f32945a283cc9f34944e420e9b65758310003eee0ff23",
+  "experience-sd-artwork": "4f13791494088c5c382f32945a283cc9f34944e420e9b65758310003eee0ff23",
+  "experience-sd-full": "1dcf8f27e855cb27f0f2f34d5952d0f2d517e12eeb354d10fb75762f3ece7e16",
+  "experience-sd-missing": "12450c297286aec14f4006d972de07ff3ff548006525ce6dd771c0ca4a788feb",
+  "experience-stale-telemetry": "7833456632483b4405b1ae361105be8cdafa9f9afca9b0877180f06895b558c0",
+  "experience-updating": "06c7d088bae3066c5e43f63957b50612602cdd2d2c7c7b33f20cd887f95b2ef5"
+}

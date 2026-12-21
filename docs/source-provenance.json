@@ -1,0 +1,22 @@
+[
+  {
+    "file": "FocusTimer.h",
+    "source_sha256": "bb7662c8e3a53d9a8496580af49682b01ed1e23a84dc871751bbe53995b4868d",
+    "port_sha256": "bb7662c8e3a53d9a8496580af49682b01ed1e23a84dc871751bbe53995b4868d"
+  },
+  {
+    "file": "TimerBank.h",
+    "source_sha256": "5499845aa8314e0c4080588f0812605d7a91c8976deb5450f746d13c6fec9944",
+    "port_sha256": "5499845aa8314e0c4080588f0812605d7a91c8976deb5450f746d13c6fec9944"
+  },
+  {
+    "file": "Wav.h",
+    "source_sha256": "d539fab5aca29e89f7083baf4c36a8ee20eff34d2524e840d61cf920102527bd",
+    "port_sha256": "d539fab5aca29e89f7083baf4c36a8ee20eff34d2524e840d61cf920102527bd"
+  },
+  {
+    "file": "AssistantCommand.h",
+    "source_sha256": "d9278ccc89fd3cb2dd543015ba84ac526795722b328d1eb3b594f9d56167ab91",
+    "port_sha256": "052f9488c98d82b98e1bc5b539f9fb279c7096a19fb87ebaa53bc40a4141782d"
+  }
+]

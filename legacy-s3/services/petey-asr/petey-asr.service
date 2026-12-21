@@ -1,0 +1,19 @@
+[Unit]
+Description=Petey LAN speech recognition
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=localai
+Group=localai
+WorkingDirectory=/opt/petey-asr
+EnvironmentFile=/etc/local_ai/local_ai.env
+Environment=PETEY_ASR_MODEL=small.en
+Environment=PETEY_ASR_MODEL_DIR=/opt/petey-asr/models
+ExecStart=/opt/petey-asr/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8002
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

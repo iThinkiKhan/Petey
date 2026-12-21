@@ -1,0 +1,14 @@
+{
+  "name": "Waveshare-3.5B-GFX",
+  "version": "1.6.0",
+  "build": {
+    "srcFilter": [
+      "+<Arduino_DataBus.cpp>",
+      "+<Arduino_G.cpp>",
+      "+<Arduino_GFX.cpp>",
+      "+<Arduino_TFT.cpp>",
+      "+<databus/Arduino_ESP32QSPI.cpp>",
+      "+<display/Arduino_AXS15231B.cpp>"
+    ]
+  }
+}

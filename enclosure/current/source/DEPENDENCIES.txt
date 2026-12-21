@@ -1,0 +1,6 @@
+Name: build123d
+Version: 0.13.0
+Name: numpy
+Version: 2.4.6
+Name: pillow
+Version: 13.0.0

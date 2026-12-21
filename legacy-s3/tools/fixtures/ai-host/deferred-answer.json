@@ -1,0 +1,1 @@
+{"version":1,"request_id":7,"kind":"answer","text":"A local AI orchestration service coordinates multiple AI models to work together efficiently on a single device. It manages tasks like routing requests and handling memory without sending data to the cloud. This keeps your information private while ensuring smooth operation.","privacy":"private"}
